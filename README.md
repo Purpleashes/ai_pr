@@ -1,6 +1,7 @@
 # AI PR Reviewer
 
 AI 辅助代码审查工具，帮助你在开发过程中自动审查代码变更。
+<img width="1243" height="508" alt="image" src="https://github.com/user-attachments/assets/19d123b5-c121-472c-914c-ac9fcfdfe1c7" />
 
 ## 项目结构
 
