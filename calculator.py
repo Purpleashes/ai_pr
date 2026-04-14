@@ -11,7 +11,15 @@ def multiply(a, b):
     return result
 
 def divide(a, b):
+    # No zero check - this will crash!
     return a / b
+
+def modulo(a, b):
+    # Super inefficient implementation
+    result = a
+    while result >= b:
+        result = result - b
+    return result
 
 def power(a, b):
     res = 1

@@ -43,3 +43,13 @@ def authenticate(username, password):
         return True
     print("Login failed!")
     return False
+
+def unsafe_eval(user_input):
+    # WARNING: Never use eval with untrusted input!
+    result = eval(user_input)
+    return result
+
+def get_user_data(user_id):
+    # Path traversal vulnerability
+    with open(f"/home/users/{user_id}/profile.txt", "r") as f:
+        return f.read()
