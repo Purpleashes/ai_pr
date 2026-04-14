@@ -1,0 +1,11 @@
+name: ai-pr
+channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    - -i https://pypi.tuna.tsinghua.edu.cn/simple
+    - -r requirements.txt

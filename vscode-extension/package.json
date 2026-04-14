@@ -1,0 +1,99 @@
+{
+  "name": "ai-pr-reviewer",
+  "displayName": "AI PR Reviewer",
+  "description": "AI-assisted code review tool for your editor",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiPrReviewer.reviewChanges",
+        "title": "AI PR: Review Current Changes"
+      },
+      {
+        "command": "aiPrReviewer.reviewStaged",
+        "title": "AI PR: Review Staged Changes"
+      },
+      {
+        "command": "aiPrReviewer.startServer",
+        "title": "AI PR: Start Backend Server"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiPrReviewer",
+          "title": "AI PR Reviewer",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiPrReviewer": [
+        {
+          "id": "reviewView",
+          "name": "Review Results"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI PR Reviewer",
+      "properties": {
+        "aiPrReviewer.backendHost": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Backend server host"
+        },
+        "aiPrReviewer.backendPort": {
+          "type": "number",
+          "default": 8765,
+          "description": "Backend server port"
+        },
+        "aiPrReviewer.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to Python executable for backend"
+        },
+        "aiPrReviewer.backendPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the ai-pr backend directory"
+        },
+        "aiPrReviewer.provider": {
+          "type": "string",
+          "enum": ["openai", "anthropic", "ollama"],
+          "default": "openai",
+          "description": "Default LLM provider to use"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "@vscode/test-cli": "^0.0.6",
+    "@vscode/test-electron": "^2.3.9"
+  },
+  "dependencies": {
+    "axios": "^1.6.7"
+  }
+}
